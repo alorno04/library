@@ -1,0 +1,67 @@
+/* ---- Reset de base ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---- Style global du site ---- */
+body {
+    background-image:url(tof/modele-livre-smartphone_769011-487.jpg);
+    padding: 40px;
+    color: #333;
+}
+
+/* ---- Conteneur principal ---- */
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #fefcfc;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ---- Titre ---- */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #1a73e8; /* bleu moderne */
+}
+
+/* ---- Liste ordonnée ---- */
+ol {
+    margin-left: 25px;
+    font-size: 18px;
+}
+
+ol li {
+    margin-bottom: 15px;
+}
+
+/* ---- Liens ---- */
+a {
+    text-decoration: none;
+    color: #e8211a;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: #ea3528;
+    text-decoration: underline;
+}
+
+/* ---- Footer simple ---- */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #1a0303;
+}
+image {
+    size: 29px;
+    position: sticky;
+}
