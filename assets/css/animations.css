@@ -1,0 +1,138 @@
+/* ================================================================
+   BIBLIOTHÈQUE NUMÉRIQUE AKANATE — animations.css
+   Toutes les @keyframes et classes d'animation utilitaires.
+   ================================================================ */
+
+/* ── Keyframes d'entrée ─────────────────────────────────────────── */
+@keyframes entrerBas {
+  from { opacity:0; transform:translateY(32px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes entrerHaut {
+  from { opacity:0; transform:translateY(-32px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes entrerGauche {
+  from { opacity:0; transform:translateX(-32px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes entrerDroite {
+  from { opacity:0; transform:translateX(32px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes grossir {
+  from { opacity:0; transform:scale(.86); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes grossirRebond {
+  0%   { opacity:0; transform:scale(.3); }
+  55%  { transform:scale(1.06); }
+  75%  { transform:scale(.95); }
+  100% { opacity:1; transform:scale(1); }
+}
+@keyframes apparaitre {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* ── Keyframes de boucle ────────────────────────────────────────── */
+@keyframes flotter {
+  0%,100% { transform:translateY(0); }
+  50%     { transform:translateY(-18px); }
+}
+@keyframes pulser {
+  0%,100% { transform:scale(1); }
+  50%     { transform:scale(1.06); }
+}
+@keyframes tourner {
+  to { transform:rotate(360deg); }
+}
+@keyframes cligner {
+  0%,49% { border-color:currentColor; }
+  50%,100%{ border-color:transparent; }
+}
+@keyframes shimmer {
+  0%   { background-position:-200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes gradientAnime {
+  0%,100% { background-position:0% 50%; }
+  50%     { background-position:100% 50%; }
+}
+@keyframes rippleAnim {
+  to { transform:scale(2.8); opacity:0; }
+}
+@keyframes ondeExpansion {
+  0%   { box-shadow:0 0 0 0 rgba(201,147,58,.35); }
+  70%  { box-shadow:0 0 0 12px rgba(201,147,58,0); }
+  100% { box-shadow:0 0 0 0 rgba(201,147,58,0); }
+}
+
+/* ── Classes utilitaires ────────────────────────────────────────── */
+.anim-entrerBas     { animation:entrerBas     .7s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-entrerHaut    { animation:entrerHaut    .7s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-entrerGauche  { animation:entrerGauche  .7s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-entrerDroite  { animation:entrerDroite  .7s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-grossir       { animation:grossir       .65s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-grossirRebond { animation:grossirRebond .7s cubic-bezier(0.34,1.56,0.64,1) both; }
+.anim-apparaitre    { animation:apparaitre    .5s ease both; }
+.anim-flotter       { animation:flotter 5s ease-in-out infinite; }
+.anim-pulser        { animation:pulser 2.2s ease-in-out infinite; }
+
+/* Délais d'animation (stagger) */
+.del-1 { animation-delay:.1s; }
+.del-2 { animation-delay:.2s; }
+.del-3 { animation-delay:.3s; }
+.del-4 { animation-delay:.45s; }
+.del-5 { animation-delay:.6s; }
+.del-6 { animation-delay:.8s; }
+
+/* ── Texte gradient animé ───────────────────────────────────────── */
+.texte-gradient {
+  background:linear-gradient(90deg,
+    var(--or) 0%,
+    var(--or-clair) 40%,
+    var(--or-pale) 60%,
+    var(--or) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 3.5s linear infinite;
+}
+
+/* ── Curseur typographie ────────────────────────────────────────── */
+.curseur-frappe {
+  border-right:2px solid var(--or);
+  animation:cligner .75s step-end infinite;
+}
+
+/* ── Effet brillance au survol ──────────────────────────────────── */
+.brillance {
+  position:relative; overflow:hidden;
+}
+.brillance::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255,255,255,.07) 50%,
+    transparent 65%
+  );
+  transform:translateX(-100%);
+  transition:transform .55s ease;
+}
+.brillance:hover::after { transform:translateX(100%); }
+
+/* ── Onde (bouton) ──────────────────────────────────────────────── */
+.onde { animation:ondeExpansion 1.5s ease-out; }
+
+/* ── Accessibilité : réduction de mouvement ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}

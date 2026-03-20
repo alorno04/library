@@ -1,0 +1,211 @@
+/* ════════════════════════════════════════════════════════════════
+   BIBLIOTHÈQUE NUMÉRIQUE AKANATE — dashboard.css
+   Tableau de bord administrateur.
+════════════════════════════════════════════════════════════════ */
+
+body.page-dashboard {
+  background: var(--noir);
+  min-height: 100vh;
+  padding   : 0;
+}
+
+/* ── Mise en page générale ─────────────────────────────────────── */
+.dash-layout {
+  display  : flex;
+  min-height: 100vh;
+}
+
+/* ── Barre latérale ────────────────────────────────────────────── */
+.dash-sidebar {
+  width     : 250px;
+  flex-shrink: 0;
+  background: #060a12;
+  border-right: 1px solid rgba(200,146,60,.08);
+  display   : flex;
+  flex-direction: column;
+  padding   : 1.5rem 0;
+  position  : sticky;
+  top        : 0;
+  height    : 100vh;
+  overflow-y: auto;
+}
+
+.dash-sidebar-logo {
+  display: flex; align-items: center; gap: .75rem;
+  padding: 0 1.5rem 2rem;
+  font-family: var(--t-serif); font-size: 1.25rem;
+  font-weight: 700; color: var(--creme);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  margin-bottom: 1rem;
+}
+
+.dash-nav-section {
+  padding: 0 .75rem;
+  margin-bottom: .25rem;
+}
+.dash-nav-section-label {
+  font-size: .66rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ardoise); padding: .4rem .8rem;
+  margin-bottom: .18rem;
+}
+
+.dash-nav-lien {
+  display: flex; align-items: center; gap: .82rem;
+  padding: .72rem 1rem; border-radius: 8px;
+  font-size: .87rem; font-weight: 500;
+  color: var(--ardoise-clair);
+  transition: all .22s;
+  border: none; background: none;
+  cursor: pointer; width: 100%; text-align: left;
+  text-decoration: none;
+}
+.dash-nav-lien:hover {
+  background: rgba(255,255,255,.05);
+  color: var(--creme);
+}
+.dash-nav-lien.actif {
+  background : rgba(200,146,60,.1);
+  color      : var(--or-vif);
+  border-left: 2px solid var(--or);
+  padding-left: calc(1rem - 2px);
+}
+.dash-nav-lien i { width: 16px; text-align: center; flex-shrink: 0; }
+
+.dash-nav-badge {
+  margin-left: auto;
+  background: var(--or); color: var(--noir);
+  font-size: .66rem; font-weight: 700;
+  padding: .12rem .45rem; border-radius: 99px;
+}
+
+.dash-sidebar-pied {
+  margin-top: auto;
+  padding: 1rem .75rem 0;
+  border-top: 1px solid rgba(255,255,255,.04);
+}
+.dash-deconnexion { color: #f8aaaa !important; }
+.dash-deconnexion:hover { background: rgba(192,58,58,.1) !important; }
+
+/* ── Contenu principal ─────────────────────────────────────────── */
+.dash-main {
+  flex: 1;
+  padding: 2.5rem 2.2rem;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+/* En-tête de page */
+.dash-entete {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; flex-wrap: wrap;
+  gap: 1rem; margin-bottom: 2.5rem;
+}
+.dash-page-titre {
+  font-family: var(--t-serif); font-size: 1.9rem;
+  font-weight: 700; color: var(--creme); margin-bottom: .18rem;
+}
+.dash-page-sous { font-size: .87rem; color: var(--ardoise-clair); }
+
+.dash-entete-droite { display: flex; align-items: center; gap: .75rem; }
+.badge-role {
+  background: rgba(200,146,60,.12); color: var(--or);
+  padding: .28rem .9rem; border-radius: 99px;
+  font-size: .73rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* ── Cartes statistiques ───────────────────────────────────────── */
+.dash-stats-grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.dash-stat {
+  background: var(--noir-2);
+  border: 1px solid rgba(255,255,255,.055);
+  border-radius: var(--r-l); padding: 1.5rem;
+  display: flex; align-items: center; gap: 1.1rem;
+  transition: border-color .3s;
+}
+.dash-stat:hover { border-color: rgba(200,146,60,.2); }
+
+.dash-stat-icone {
+  width: 46px; height: 46px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.dash-stat-n {
+  font-family: var(--t-serif); font-size: 1.75rem;
+  font-weight: 700; color: var(--creme);
+  line-height: 1; margin-bottom: .2rem;
+}
+.dash-stat-l {
+  font-size: .75rem; color: var(--ardoise-clair);
+  text-transform: uppercase; letter-spacing: .1em;
+}
+
+/* ── Tableaux ──────────────────────────────────────────────────── */
+.dash-tableaux-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.dash-carte {
+  background: var(--noir-2);
+  border: 1px solid rgba(255,255,255,.055);
+  border-radius: var(--r-l);
+  overflow: hidden;
+}
+.dash-carte-head {
+  padding: 1.2rem 1.6rem;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dash-carte-head h3 {
+  font-family: var(--t-serif); font-size: 1.02rem;
+  font-weight: 700; color: var(--creme);
+}
+.dash-carte-lien {
+  font-size: .8rem; color: var(--or); transition: color .22s;
+}
+.dash-carte-lien:hover { color: var(--or-vif); }
+
+.dash-scroll { overflow-x: auto; }
+
+.dash-table { width: 100%; border-collapse: collapse; }
+.dash-table th {
+  padding: .7rem 1.5rem;
+  font-size: .72rem; font-weight: 600;
+  color: var(--ardoise); text-transform: uppercase;
+  letter-spacing: .1em; text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  white-space: nowrap;
+}
+.dash-table td {
+  padding: .88rem 1.5rem;
+  font-size: .87rem; color: var(--ardoise-clair);
+  border-bottom: 1px solid rgba(255,255,255,.025);
+}
+.dash-table tr:last-child td { border-bottom: none; }
+.dash-table tbody tr:hover td {
+  background: rgba(255,255,255,.02);
+  color: var(--creme);
+}
+.dash-vide {
+  text-align: center; color: var(--ardoise);
+  font-style: italic; padding: 2.5rem !important;
+}
+
+/* Badges dans le tableau */
+.role-badge {
+  display: inline-block;
+  padding: .15rem .6rem; border-radius: 99px;
+  font-size: .72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.role-admin { background: rgba(200,146,60,.14); color: var(--or); }
+.role-user  { background: rgba(50,112,168,.14); color: #7ab0e0; }
+.role-modo  { background: rgba(46,158,106,.14); color: #5ed6a0; }

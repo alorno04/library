@@ -1,0 +1,120 @@
+/* ════════════════════════════════════════════════════════════════
+   BIBLIOTHÈQUE NUMÉRIQUE AKANATE — responsive.css
+   Uniquement les media queries. Aucun style de base ici.
+════════════════════════════════════════════════════════════════ */
+
+/* ── ≤ 1200px ───────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .hero-titre { font-size: 4rem; }
+  .footer-grille { grid-template-columns: 1.5fr 1fr 1fr; }
+  .footer-grille > *:last-child { grid-column: 1 / -1; }
+}
+
+/* ── ≤ 1024px — tablette paysage ───────────────────────────────── */
+@media (max-width: 1024px) {
+  /* Hero */
+  .hero-grille {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-carte-wrap { display: none; }
+  .hero-desc        { max-width: 56ch; margin-inline: auto; }
+  .hero-btns        { justify-content: center; }
+  .hero-chiffres    { justify-content: center; }
+
+  /* Grilles */
+  .coll-grille   { grid-template-columns: 1fr 1fr; }
+  .fonct-grille  { grid-template-columns: 1fr 1fr; }
+  .temo-grille   { grid-template-columns: 1fr 1fr; }
+  .stats-grille  { grid-template-columns: 1fr 1fr; }
+
+  /* Footer */
+  .footer-grille { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+
+  /* Dashboard */
+  .dash-stats-grille    { grid-template-columns: 1fr 1fr; }
+  .dash-tableaux-grille { grid-template-columns: 1fr; }
+}
+
+/* ── ≤ 768px — tablette portrait ───────────────────────────────── */
+@media (max-width: 768px) {
+  /* Navigation mobile */
+  .hamburger { display: flex; }
+
+  .nav-menu {
+    position: fixed;
+    inset: 0; height: 100vh;
+    background: rgba(9,13,21,.97);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: .5rem;
+    transform: translateY(-110%);
+    transition: transform .4s cubic-bezier(.22,1,.36,1);
+    z-index: 840;
+  }
+  .nav-menu.ouvert { transform: translateY(0); }
+  .nav-link  { font-size: 1.1rem; padding: .9rem 2rem; }
+  .nav-cta   { font-size: 1rem;   padding: .85rem 2rem; }
+
+  /* Grilles */
+  .coll-grille   { grid-template-columns: 1fr; }
+  .fonct-grille  { grid-template-columns: 1fr; }
+  .temo-grille   { grid-template-columns: 1fr; }
+
+  /* Footer */
+  .footer-grille { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-desc   { max-width: none; }
+  .footer-bas    { flex-direction: column; text-align: center; }
+
+  /* Connexion */
+  .connexion-wrap { flex-direction: column; max-width: 440px; }
+  .panneau-gauche { display: none; }
+  .panneau-droit  { border-radius: var(--r-l); }
+
+  /* Dashboard */
+  .dash-sidebar  { display: none; }
+  .dash-main     { padding: 1.5rem 1rem; }
+}
+
+/* ── ≤ 480px — mobile ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .hero { padding: 7rem 1.25rem 4.5rem; }
+  .hero-titre { font-size: 2.8rem; }
+  .section { padding: 3.5rem 1.25rem; }
+  .nav-inner { padding: 0 1.1rem; }
+
+  .stats-grille { grid-template-columns: 1fr 1fr; }
+  .stat-item    { padding: 1.7rem 1.2rem; }
+  .stat-n       { font-size: 2rem; }
+
+  .hero-btns { flex-direction: column; align-items: stretch; }
+  .hero-btns .btn { justify-content: center; }
+  .hero-chiffres  { gap: 1.6rem; flex-wrap: wrap; }
+
+  .btn { padding: .8rem 1.4rem; font-size: .87rem; }
+
+  .footer { padding: 3rem 1.25rem 1.75rem; }
+
+  .panneau-droit { padding: 2rem 1.3rem; }
+
+  .dash-stats-grille { grid-template-columns: 1fr; }
+}
+
+/* ── Sans survol (tactile) ──────────────────────────────────────── */
+@media (hover: none) {
+  .coll-carte:hover,
+  .fonct-item:hover,
+  .temo-carte:hover {
+    transform: none;
+  }
+}
+
+/* ── Impression ─────────────────────────────────────────────────── */
+@media print {
+  .navbar, .retour-haut, .loader, .hero::before, .hero::after { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .hero { min-height: auto !important; padding: 2rem !important; background: none !important; }
+  a[href]::after { content: ' (' attr(href) ')'; }
+}
